@@ -15,6 +15,10 @@ ENTRY = Path(__file__).resolve().parent / "entry.txt"
 
 def main() -> int:
     text = ENTRY.read_text(encoding="utf-8")
+    # Mirror the kit's sealed gate: 1-200 chars, not only whitespace.
+    if not 1 <= len(text) <= 200 or not text.strip():
+        print("entry.txt must be 1-200 characters of non-blank text", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     out_path = Path(out_dir) / "entry.txt"
     out_path.parent.mkdir(parents=True, exist_ok=True)
